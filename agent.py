@@ -250,7 +250,7 @@ class SupportAgent:
                         answer = f"I checked the order: it is currently {status}."
                         if d.get("carrier"): answer += f" The carrier is {d['carrier']}."
                         if d.get("tracking_number") and _contains_any(query, ("tracking", "where")): answer += f" The tracking number is {d['tracking_number']}."
-                        if d.get("estimated_delivery"): answer += f" The current estimated delivery is {datetime.fromisoformat(d['estimated_delivery']).strftime('%B %-d, %Y')}."
+                        if d.get("estimated_delivery"): answer += f" The current estimated delivery is {datetime.fromisoformat(d['estimated_delivery']).strftime('%B %d, %Y')}."
                         elif status in {"shipped", "delayed"}: answer += " The delivery estimate is unavailable."
                     response = AgentResponse(answer, handoff=status == "exception", tool_call=trace["tool"], trace=trace)
             self.sessions[session_id].append({"role": "assistant", "content": response.answer})
